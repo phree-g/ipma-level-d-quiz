@@ -519,6 +519,7 @@
 
     <div class="header-right">
       <button id="btnFlag" class="btn-sm" type="button">⚑ Markieren</button>
+      <button id="btnExportTxt" class="btn-sm" type="button" title="Alle offenen Textantworten als .txt-Datei herunterladen">Textantworten (.txt)</button>
       <button id="btnReset" class="btn-sm" type="button">Zurücksetzen</button>
     </div>
   </header>
@@ -585,7 +586,10 @@
       <div id="resultsPanel" class="results-panel">
         <div class="q-topbar">
           <div style="font-size:1.1rem;font-weight:600;">Auswertung &amp; Lösungsübersicht</div>
-          <button id="btnBackToQuestions" class="btn-sm" type="button">Zurück zu den Fragen</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnExportTxtResults" class="btn-sm" type="button">Textantworten (.txt)</button>
+            <button id="btnBackToQuestions" class="btn-sm" type="button">Zurück zu den Fragen</button>
+          </div>
         </div>
         <div id="scoreSummary" class="score-summary"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -1026,6 +1030,43 @@
         }
       }
     });
+
+    function exportOpenAnswersTxt() {
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 10);
+      const lines = [
+        "IPMA Level D® – Musterprüfung (Offene Fragen)",
+        `Exportiert am: ${now.toLocaleString("de-DE")}`,
+        "=".repeat(60),
+        ""
+      ];
+      OPEN_QUESTIONS.forEach(q => {
+        const ans = (state.openAnswers[q.number] || "").trim();
+        const sc = state.openScores[q.number];
+        lines.push(`Frage ${q.number} (ID ${q.id} | Kompetenz ${q.competence})`);
+        lines.push(q.question);
+        lines.push("");
+        lines.push("Deine Antwort:");
+        lines.push(ans || "(keine Antwort)");
+        if (sc !== undefined) {
+          lines.push(`Selbstbewertung: ${sc} / ${q.maxPoints} Punkte`);
+        }
+        lines.push("-".repeat(60));
+        lines.push("");
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `IPMA_Level_D_Textantworten_${dateStr}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btnExportTxt").onclick = exportOpenAnswersTxt;
+    document.getElementById("btnExportTxtResults").onclick = exportOpenAnswersTxt;
 
     loadState();
     document.getElementById("compFilter").value = state.filter;
