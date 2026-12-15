@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPMA Level D® – Musterprüfung (MC &amp; Offene Fragen)</title>
+  <style>
+    :root {
+      --top-bar: #b6cfe6;
+      --pill-answered: #b6cfe6;
+      --pill-active: #647b93;
+      --slate: #647b93;
+      --slate-hover: #52677d;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .top-accent {
+      height: 28px;
+      background: var(--top-bar);
+      width: 100%;
+    }
+    .top-header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px 6px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.75rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: #111827;
+    }
+    .timer-display.low {
+      color: var(--danger);
+    }
+    .timer-icon {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+    button, select, textarea {
+      font: inherit;
+    }
+    button, select {
+      cursor: pointer;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .btn-sm {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .btn-sm:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+    .btn-sm.active {
+      background: #fffbeb;
+      color: var(--warn);
+      border-color: #fcd34d;
+    }
+    .workspace {
+      max-width: 1180px;
+      margin: 10px auto 48px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+    .overview-card {
+      background: var(--surface);
+      padding: 16px 18px 22px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      border: 1px solid #f1f5f9;
+    }
+    .overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .overview-title {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin: 0;
+      color: #111827;
+    }
+    .collapse-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      padding: 4px;
+      line-height: 1;
+    }
+    .section-label {
+      font-size: 0.84rem;
+      color: #1f2937;
+      font-weight: 500;
+      margin-right: 6px;
+      white-space: nowrap;
+    }
+    .pill-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 5px;
+      margin-bottom: 16px;
+    }
+    .q-pill {
+      min-width: 28px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #1f2937;
+      font-size: 0.78rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .q-pill:hover {
+      background: #e2e8f0;
+    }
+    .q-pill.answered {
+      background: var(--pill-answered);
+      color: #0f172a;
+    }
+    .q-pill.current {
+      background: var(--pill-active) !important;
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+    .q-pill.practice-ok {
+      box-shadow: inset 0 0 0 1.5px var(--success);
+    }
+    .q-pill.practice-err {
+      box-shadow: inset 0 0 0 1.5px var(--danger);
+    }
+    .q-pill.flagged::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 1px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .finish-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .btn-finish {
+      background: var(--slate);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 9px 22px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+    }
+    .btn-finish:hover {
+      background: var(--slate-hover);
+    }
+    .question-pane {
+      background: var(--surface);
+      padding: 8px 4px;
+    }
+    .q-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 18px;
+    }
+    .arrow-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.15rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .arrow-btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .arrow-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .q-indicator {
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #111827;
+    }
+    .q-submeta {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .q-prompt {
+      font-size: 0.97rem;
+      color: #1f2937;
+      margin: 0 0 22px;
+      line-height: 1.55;
+    }
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 16px;
+    }
+    .mc-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      text-align: left;
+      width: 100%;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .mc-option:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+    .mc-option.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .mc-option.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .checkbox-box {
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      border: 1.6px solid #7c8a99;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .mc-option.selected .checkbox-box {
+      background: var(--slate);
+      border-color: var(--slate);
+    }
+    .mc-option.correct .checkbox-box {
+      background: var(--success);
+      border-color: var(--success);
+    }
+    .mc-option.wrong .checkbox-box {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+    .mc-opt-label {
+      font-size: 0.93rem;
+      color: #1f2937;
+    }
+    .feedback-banner {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+    .feedback-banner.show { display: block; }
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+    .open-textarea {
+      width: 100%;
+      min-height: 170px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      resize: vertical;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: #ffffff;
+    }
+    .open-textarea:focus {
+      outline: 2px solid var(--top-bar);
+      border-color: var(--slate);
+    }
+    .open-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .solution-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .solution-box.show { display: block; }
+    .solution-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--slate);
+    }
+    .solution-pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin: 0 0 12px;
+      color: #1e293b;
+    }
+    .grading-hint {
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .self-score-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .score-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+    .score-chip.active {
+      background: var(--slate);
+      color: #fff;
+      border-color: var(--slate);
+    }
+    .results-panel {
+      display: none;
+    }
+    .results-panel.show { display: block; }
+    .score-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .score-box {
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .score-box .lbl { font-size: 0.8rem; color: var(--muted); }
+    .score-box .val { font-size: 1.35rem; font-weight: 700; color: #111827; }
+    .review-item {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .review-item.ok { border-left: 4px solid var(--success); }
+    .review-item.err { border-left: 4px solid var(--danger); }
+    .review-item.open { border-left: 4px solid var(--slate); }
+    .shortcuts-bar {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    kbd {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent"></div>
+
+  <header class="top-header">
+    <div class="header-left">
+      <div class="segmented" role="group" aria-label="Modus">
+        <button id="modePractice" class="active" type="button">Lernmodus</button>
+        <button id="modeExam" type="button">Prüfungsmodus</button>
+      </div>
+      <select id="compFilter" class="btn-sm" aria-label="Filter">
+        <option value="all">Alle (60 MC + 30 Offene)</option>
+        <option value="mc">Nur MC-Fragen (60)</option>
+        <option value="open">Nur Offene Fragen (30)</option>
+      </select>
+    </div>
+
+    <div id="timerDisplay" class="timer-display" title="Verbleibende Prüfungszeit (75 Min. MC + 105 Min. Offen)">
+      <svg class="timer-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="8"></circle>
+        <path d="M12 9v4l2.5 1.5"></path>
+        <path d="M9 3h6"></path>
+        <path d="M12 3v2"></path>
+      </svg>
+      <span id="timerText">03:00:00</span>
+    </div>
+
+    <div class="header-right">
+      <button id="btnFlag" class="btn-sm" type="button">⚑ Markieren</button>
+      <button id="btnReset" class="btn-sm" type="button">Zurücksetzen</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="overview-card">
+      <div class="overview-header">
+        <h2 class="overview-title">Übersicht</h2>
+        <button id="btnCollapse" class="collapse-btn" type="button" title="Übersicht ein-/ausklappen">⌃</button>
+      </div>
+      <div id="overviewBody">
+        <div id="mcOverviewBlock">
+          <div id="mcPillFlow" class="pill-flow"></div>
+        </div>
+        <div id="openOverviewBlock">
+          <div id="openPillFlow" class="pill-flow"></div>
+        </div>
+        <div class="finish-wrap">
+          <button id="btnFinish" class="btn-finish" type="button">PRÜFUNG BEENDEN</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="question-pane">
+      <div id="questionView">
+        <div class="q-topbar">
+          <button id="btnPrev" class="arrow-btn" type="button" title="Vorherige Frage">‹</button>
+          <div>
+            <div id="qIndicator" class="q-indicator">Kompetenz Indikator: 4.3.3.1</div>
+            <div id="qSubmeta" class="q-submeta">MC Frage 1 / 60 · ID 222</div>
+          </div>
+          <button id="btnNext" class="arrow-btn" type="button" title="Nächste Frage">›</button>
+        </div>
+
+        <p id="qPrompt" class="q-prompt"></p>
+
+        <div id="mcArea">
+          <div id="mcOptions" class="mc-options"></div>
+          <div id="mcFeedback" class="feedback-banner"></div>
+        </div>
+
+        <div id="openArea" style="display:none;">
+          <textarea id="openTextarea" class="open-textarea" placeholder="Schreiben Sie hier Ihre Antwort..."></textarea>
+          <div class="open-actions">
+            <button id="btnToggleSolution" class="btn-sm" type="button">Musterlösung anzeigen</button>
+            <span style="font-size:0.8rem;color:var(--muted);">Max. 3 Punkte</span>
+          </div>
+          <div id="solutionBox" class="solution-box">
+            <h4>Lösungsansätze</h4>
+            <pre id="solutionText" class="solution-pre"></pre>
+            <div id="gradingHint" class="grading-hint"></div>
+            <div class="self-score-row">
+              <span>Selbstbewertung:</span>
+              <span id="selfScoreChips"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="shortcuts-bar">
+          Tastatur: <kbd>1</kbd>–<kbd>4</kbd> oder <kbd>A</kbd>–<kbd>D</kbd> (MC) · <kbd>←</kbd>/<kbd>→</kbd> navigieren · <kbd>F</kbd> markieren
+        </div>
+      </div>
+
+      <div id="resultsPanel" class="results-panel">
+        <div class="q-topbar">
+          <div style="font-size:1.1rem;font-weight:600;">Auswertung &amp; Lösungsübersicht</div>
+          <button id="btnBackToQuestions" class="btn-sm" type="button">Zurück zu den Fragen</button>
+        </div>
+        <div id="scoreSummary" class="score-summary"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-size:0.95rem;">Detailansicht</strong>
+          <select id="reviewFilter" class="btn-sm">
+            <option value="all">Alle Fragen (90)</option>
+            <option value="wrong">MC: Nur falsche / unbeantwortete</option>
+            <option value="open">Nur Offene Fragen (30)</option>
+            <option value="mc">Nur MC-Fragen (60)</option>
+          </select>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MC_QUESTIONS = [{"number": 1, "id": 222, "competence": "4.3.3.1", "question": "Rechtliche Aspekte können Risiken für das Projekt bedeuten. Was sollte der Projektleiter deshalb unbedingt beachten?", "options": {"A": "Die Vermeidung von Rechtsstreitigkeiten", "B": "Die Aufgaben zwischen Linie und Projekt klären", "C": "Einen Notfallplan entwickeln", "D": "Die Kultur der Organisation beachten"}, "correct": "A"}, {"number": 2, "id": 223, "competence": "4.4.1.4", "question": "Zeitmanagement hilft zu mehr Übersicht im Arbeitstag und den sogenannten Zeitdieben. Welche der vier Antworten benennt eine externe Störung (Zeitdieb)?", "options": {"A": "laufend neue Aufträge mit höherer Priorität", "B": "fehlende Prioritäten", "C": "mangelnde Delegation", "D": "mangelnde Selbstdisziplin"}, "correct": "A"}, {"number": 3, "id": 93, "competence": "4.5.2.2", "question": "Wie werden die Bedürfnisse der Stakeholder ermittelt?", "options": {"A": "Keine Aktivitäten notwendig, gleiche Bedürfnisse wie im letzten Projekt", "B": "Vorgaben des Unternehmens einhalten", "C": "Bedürfnisse im Gespräch mit relevanten Stakeholdern in Erfahrung bringen", "D": "Keine Bedürfniserhebung erforderlich, immer die gleichen Bedürfnisse"}, "correct": "C"}, {"number": 4, "id": 37, "competence": "4.5.4.4", "question": "Was ist das Ziel der Terminplanung im Projekt?", "options": {"A": "Festlegen, wann welche Vorgänge in welcher Reihenfolge durchgeführt werden müssen.", "B": "Festlegen des Termincontrollings", "C": "Planen der finanziellen Mittel im Projekt", "D": "Aufwandschätzung der einzelnen Vorgänge/Arbeitspakete"}, "correct": "A"}, {"number": 5, "id": 108, "competence": "4.5.9.3", "question": "Welche Voraussetzung trägt am ehesten zum guten Gelingen einer Beschaffung bei?", "options": {"A": "Gute Kundenbeziehungen", "B": "Vertrauen in den Lieferanten", "C": "Verhandlungskompetenz und Kenntnisse des Vertragsrechts", "D": "Lieferant als 'single source'"}, "correct": "C"}, {"number": 6, "id": 60, "competence": "4.5.13.1", "question": "Es gibt keine Veränderung ohne Widerstand. Was ist ein mögliches Anzeichen von Widerstand gegen die Veränderung?", "options": {"A": "Verlust- und Zukunftsangst", "B": "Ausprobieren von Alternativen", "C": "Erkennen von neuen Möglichkeiten", "D": "Abwerten von Informationen"}, "correct": "A"}, {"number": 7, "id": 224, "competence": "4.4.7.3", "question": "Häufig wird in einer Konfliktsituation ein Kompromiss gefunden. Wie sieht diese Lösung grundsätzlich aus?", "options": {"A": "Beide Parteien verzichten zugunsten der Konfliktlösung auf Teile ihrer Ansprüche.", "B": "Es wird gemeinsam eine dritte, neue Lösung erarbeitet und akzeptiert.", "C": "Eine der Parteien entzieht sich der Auseinandersetzung.", "D": "Die Minderheit ordnet sich der Mehrheit unter."}, "correct": "A"}, {"number": 8, "id": 225, "competence": "4.3.3.1", "question": "Ein Projektleiter hat auch die Aufgabe, projektspezifische Daten vor Verlust, Diebstahl oder Missbrauch zu schützen. Welche präventiven Aktivitäten sollte er deshalb aufnehmen?", "options": {"A": "Best Practices sammeln und aufbereiten", "B": "Erfahrungsaustausch zwischen Projektleitenden fördern", "C": "Richtlinien für Projektmitarbeitende erstellen und kommunizieren", "D": "Auf angemessenen Ausgleich zwischen Anspannung und Entspannung achten"}, "correct": "C"}, {"number": 9, "id": 69, "competence": "4.3.5.1", "question": "Bei welchem Verhalten spricht man von einem Mangel bezüglich Kultur und Werte? Wenn (sich) jemand …", "options": {"A": "Informationsvorteile mit dem Projektteam teilt.", "B": "die Meinungen der anderen Teammitglieder respektiert.", "C": "für die kulturellen Unterschiede im Projektteam interessiert.", "D": "nur dem Management gegenüber loyal ist."}, "correct": "D"}, {"number": 10, "id": 17, "competence": "4.4.4.3", "question": "Aktives Zuhören kann zu Zeitgewinn führen. Welches ist ein weiterer wichtiger Grund für aktives Zuhören?", "options": {"A": "um Missverständnisse zu verhindern", "B": "um eigene Ideen und Wünsche einzubringen", "C": "für die Möglichkeit, sich rechtfertigen und verteidigen zu können", "D": "um die sprechende Person ohne sinnvollen Grund unterbrechen zu können"}, "correct": "A"}, {"number": 11, "id": 33, "competence": "4.5.2.2", "question": "Projektziele sollen lösungsneutral formuliert werden. Welche der nachstehenden Antworten erfüllt dieses Kriterium?", "options": {"A": "Die Mitarbeitenden können die aktuellen Kundendaten im System X abrufen.", "B": "Bei Anruf eines Kunden stehen die aktuellen Informationen zur Verfügung.", "C": "Die aktuellen Informationen können bei Anruf eines Kunden mit der Funktion Y abgefragt werden.", "D": "Das System X liefert die aktuellen Kundendaten nach Betätigung der Taste C auf den Bildschirm."}, "correct": "B"}, {"number": 12, "id": 226, "competence": "4.5.4.4", "question": "Welcher Verspätung einer Aktivität muss erhöhte Aufmerksamkeit gewidmet werden, weil dies zu einer Verspätung des gesamten Projekts führen kann?", "options": {"A": "Aktivitäten, welche Expertenwissen benötigen", "B": "Aktivitäten auf dem kritischen Pfad", "C": "Aktivitäten, welche Musszielen dienen", "D": "Aktivitäten mit externen Abhängigkeiten"}, "correct": "B"}, {"number": 13, "id": 110, "competence": "4.5.10.4", "question": "Welche der folgenden Definitionen beschreibt den Projektfortschritt?", "options": {"A": "Fortschritt der Kundenabschlagszahlungen", "B": "Anzahl durchgeführter Projektbesprechungen", "C": "Grösse des Projektteams", "D": "Fortschritt bei der Erstellung der Lieferobjekte in Relation zum Kostenfortschritt"}, "correct": "D"}, {"number": 14, "id": 227, "competence": "4.5.8.3", "question": "In der Einsatzmittelplanung wird definiert, welche Ressourcen in welchem Zeitpunkt erforderlich sind. Welche Folge hat eine zu späte Planung der Ressourcen für das Projekt?", "options": {"A": "Das gewünschte Personal ist in anderen Projekten gebunden.", "B": "Termine und Kosten werden überschritten.", "C": "Die Konsistenz und Machbarkeit kann nicht mehr gewährleistet werden.", "D": "Formale Reviews können nicht mehr durchgeführt werden."}, "correct": "A"}, {"number": 15, "id": 228, "competence": "4.3.1.2", "question": "Welchen Möglichkeiten hat ein Projektleiter, Einfluss auf die Strategie (s)einer Organisation zu nehmen?", "options": {"A": "Durch Festlegen von KPI’s (Key Performance Indicators) im Projekt", "B": "Durch Definieren von Verantwortungen und Kompetenzen", "C": "Durch den Aufbau eines guten Beziehungsnetzes zu den relevanten Stellen", "D": "Durch Sicherstellen von ausreichend Ressourcen im Projekt"}, "correct": "C"}, {"number": 16, "id": 229, "competence": "4.3.3.2", "question": "Welche Aktivitäten umfasst der Arbeitsschutz im Rahmen der Sicherheit im Projekt?", "options": {"A": "Arbeitsschutz umfasst alle Aktivitäten zum Schutz der Organisation", "B": "Arbeitsschutz umfasst alle Aktivitäten zum Schutz der sozialen Nachhaltigkeit", "C": "Arbeitsschutz umfasst alle Aktivitäten zum Schutz der Mitarbeitenden", "D": "Arbeitsschutz umfasst alle Aktivitäten zur Zusammenarbeit mit den Sicherheitsbeauftragten in der Organisation"}, "correct": "C"}, {"number": 17, "id": 72, "competence": "4.4.1.1", "question": "Das Nichtbeachten von Vorschriften und Normen birgt Konfliktpotenzial und könnte das Projekt gefährden. Welches Konfliktpotenzial gilt es deshalb zu vermeiden?", "options": {"A": "Bezahlung von klar über dem Landesdurchschnitt liegenden Gehältern", "B": "Vergabe von Aufträgen an Subunternehmer, welche die sozialen Vorgaben nicht einhalten.", "C": "Ausrüstung aller Projektmitarbeitenden mit der gleichen Sicherheitskleidung", "D": "Teamleistung gegenüber dem Auftraggeber stets in den Vordergrund stellen"}, "correct": "B"}, {"number": 18, "id": 230, "competence": "4.3.3.4", "question": "Sie identifizieren die ökologischen Auswirkungen eines Bauprojektes. Was ist wichtig, um das Projektergebnis nachhaltig gestalten.", "options": {"A": "Verwendung von ökologisch vertretbaren Materialien", "B": "Vermeidung von unnötigen Reisen", "C": "Beschäftigung von Arbeitskräften aus der Region", "D": "Hohe Qualifizierung der Mitarbeiter, um Arbeitsunfälle zu vermeiden"}, "correct": "A"}, {"number": 19, "id": 47, "competence": "4.5.9.4", "question": "Womit kann sich der Kunde im Beschaffungsprozess gegenüber dem Lieferanten absichern?", "options": {"A": "mit einer konkreten Ausschreibung", "B": "mit dem Einleiten eines Gerichtsverfahrens", "C": "mit Abschluss eines Werkvertrags", "D": "mit der Festlegung von Strafklauseln"}, "correct": "D"}, {"number": 20, "id": 231, "competence": "4.4.7.1", "question": "Einige Konfliktsituation im Projekt könnten entschärft werden, wenn folgender Punkt beachtet wird. Welche Antwort trifft zu?", "options": {"A": "Wahrnehmung des Konflikts und Zuordnung zur Konfliktart", "B": "Klären der unterschiedlichen Rollen und Verantwortlichkeiten im Projekt", "C": "Analyse der Konsequenzen des Konflikts", "D": "Anwendung von Interventionen für den Konflikt"}, "correct": "B"}, {"number": 21, "id": 14, "competence": "4.4.2.4", "question": "Verlässlichkeit zeigt sich in kleinen Dingen. Welche der nachstehenden Antworten bezieht sich auf Verlässlichkeit?", "options": {"A": "Alle Projektmitarbeitenden sind bereit, von den anderen zu lernen.", "B": "Probleme werden frühzeitig kommuniziert, inkl. Vorschlag von konkreten Massnahmen.", "C": "Es besteht ein positives Einverständnis mit den Projektzielen.", "D": "Es dominieren Durchhalteparolen."}, "correct": "B"}, {"number": 22, "id": 115, "competence": "4.5.13.1", "question": "Widerstand durch Projektmitarbeitende tritt in den unterschiedlichsten Formen auf. Vielfach handelt es sich um verdeckten Widerstand. Welches ist ein typisches Symptom von verdecktem Widerstand?", "options": {"A": "Offene Interventionen, die sich gegen das geplante Vorhaben richten.", "B": "Häufige Kritik am Projektleiter unter Kollegen", "C": "Aktive Mitarbeit in den Projektmeetings", "D": "Sich häufende Abwesenheit, die nicht konkret nachvollziehbar ist, steigende Krankheitsquote."}, "correct": "B"}, {"number": 23, "id": 232, "competence": "4.5.2.1", "question": "Projektziele können als hierarchisches System abgebildet werden. Welche drei Ebenen werden dabei in der Regel gebildet?", "options": {"A": "Systemziele, Prozessziele, Mehrwertziele", "B": "Projektgesamtziel, Projektziel eines Lieferobjekts, messbare Ergebnisse bzw. Arbeitsauftrag", "C": "Muss-Ziele, Kann-Ziele, Soll-Ziele", "D": "Inhaltliche Ziele, Vorgehensziele, Nebenziele"}, "correct": "B"}, {"number": 24, "id": 122, "competence": "4.5.12.2", "question": "Was ist das primäre Ziel einer professionellen Kommunikationspolitik in einem Projekt?", "options": {"A": "Richtlinien für die Projektführung definieren", "B": "Akzeptanz des Umfelds und der Betroffenen erreichen", "C": "Prognose für den erwarteten Nutzen für die Organisation erstellen", "D": "Eskalationen im Projektverlauf verhindern"}, "correct": "B"}, {"number": 25, "id": 233, "competence": "4.5.4.1", "question": "Wozu dienen Arbeitspaketbeschreibungen hauptsächlich?", "options": {"A": "Der Auflistung der Aufgaben für die Erstellung des Netzplans", "B": "Der Feststellung der Abhängigkeiten zwischen den Aufgaben", "C": "Der Erfassung und Klarstellung der Detailaufgaben", "D": "Der Festlegung der logischen Anordnung der Aufgaben"}, "correct": "C"}, {"number": 26, "id": 73, "competence": "4.4.2.4", "question": "Was sollte der Projektleiter unternehmen, damit der Auftraggeber ihn als zuverlässig einschätzt?", "options": {"A": "Auftraggeber täglich kontaktieren", "B": "Probleme aussitzen und hoffen, dass sich diese von selbst lösen.", "C": "Auftraggeber ehrlich und zeitnah informieren", "D": "Bei Problemen einen Schuldigen suchen"}, "correct": "C"}, {"number": 27, "id": 234, "competence": "4.5.4.2", "question": "Verfahren zur Aufwandschätzung in Projekten: Was ist notwendig, um eine Analogieschätzung vorzunehmen?", "options": {"A": "Der gewichtete Mittelwert aus drei Schätzungen muss vorliegen", "B": "Der Aufwand pro Einheit (z.B. Anzahl pro Anwendung) muss vorliegen", "C": "Die durchschnittliche Aufwandsverteilung pro Projektphase vergangener Projekte wird übernommen", "D": "Die Kennzahlen eines analogen Projekts müssen vorliegen"}, "correct": "D"}, {"number": 28, "id": 13, "competence": "4.4.2.5", "question": "Verlässlichkeit bedeutet, die zugesicherte Leistung fristgerecht und in der geforderten Qualität mit dem vereinbarten Aufwand zu erbringen. Wodurch wird in diesem Fall Verlässlichkeit erreicht?", "options": {"A": "durch Delegation von Aufgaben und Kompetenzen", "B": "durch aktives Management der Stakeholder", "C": "durch aktives Änderungsmanagement", "D": "durch realistische Einschätzung und gutes Controlling"}, "correct": "D"}, {"number": 29, "id": 50, "competence": "4.5.10.3", "question": "Der Fertigstellungsgrad ist die Messgrösse für den inhaltlichen Arbeitsfortschritt. Er wird üblicherweise in Prozenten angegeben. Welche der nachstehenden Antworten beschreibt die 0/100-Methode?", "options": {"A": "Die angefangenen Arbeitspakete werden grundsätzlich mit 0% und nach der definitiven Fertigstellung mit 100% bewertet.", "B": "Die angefangenen Arbeitspakete werden grundsätzlich mit 50% und nach der definitiven Fertigstellung mit 100% bewertet.", "C": "Es handelt sich um eine subjektive Einschätzung des Fertigstellungsgrades der Arbeitspakete.", "D": "Die bisher geleisteten Stunden werden durch den bisher geleisteten Aufwand und dem geschätzten Restaufwand geteilt."}, "correct": "A"}, {"number": 30, "id": 235, "competence": "4.3.1.4", "question": "Um die relevanten Erfolgsfaktoren zu eruieren, analysiert der Projektleiter ….", "options": {"A": "die Businessprozesse, um möglichst wenig Zusatzaufwand zu generieren.", "B": "das Projekt, um herauszufinden, welche Faktoren die Projektabwicklung massgeblich beeinflussen.", "C": "den Datenfluss zwischen den Projekten und dem Projektmanagement.", "D": "das Projektportfolio, um die Priorität seines Projekts zu erfahren."}, "correct": "B"}, {"number": 31, "id": 236, "competence": "4.5.8.2", "question": "Was ist ein möglicher Vorteil beim Einsatz von internen Personalressourcen im Projekt?", "options": {"A": "Mitarbeitende sind mit dem Unternehmen vertraut", "B": "Experten in spezifischen Themen", "C": "Bringen Erfahrung aus verschiedenen Projekten mit", "D": "Nach langer Projektdauer ist die Reintegration in die Linie problemlos"}, "correct": "A"}, {"number": 32, "id": 107, "competence": "4.5.9.2", "question": "Welches Kriterium eignet sich für die Lieferantenbewertung am besten?", "options": {"A": "Liefermenge", "B": "Liefertreue", "C": "Lieferantenentfernung (geographisch)", "D": "Komplexität der zu liefernden Objekte"}, "correct": "B"}, {"number": 33, "id": 46, "competence": "4.5.8.2", "question": "Im Projekt wurde für ein Arbeitspaket ein Aufwand von 15 Tagen geplant. Die Vorgangsdauer beträgt 60 Arbeitstage. Mit welchem Arbeitspensum muss der für das Arbeitspaket zuständige Projektmitarbeitende dem Projekt mindestens zur Verfügung stehen, damit keine Terminverzögerung entsteht?", "options": {"A": "Arbeitspensum von 25%", "B": "Arbeitspensum von 35%", "C": "Arbeitspensum von 50%", "D": "Arbeitspensum von 60%"}, "correct": "A"}, {"number": 34, "id": 237, "competence": "4.5.8.1", "question": "Welche Ressourcen werden im Rahmen des Projekts als kritische Erfolgsfaktoren betrachtet?", "options": {"A": "erforderliche Infrastruktur", "B": "Informationstechnologie", "C": "Materialien", "D": "Personalressourcen"}, "correct": "D"}, {"number": 35, "id": 238, "competence": "4.5.2.3", "question": "Warum sollten Projektziele mit einer Gewichtung versehen werden?", "options": {"A": "Zur Berechnung der notwendigen finanziellen Mittel", "B": "Für die Durchführung einer Machbarkeitsstudie", "C": "Als Grundlage für die Beurteilung von verschiedenen Lösungsvarianten", "D": "Für die Bestimmung der personellen Ressourcen"}, "correct": "C"}, {"number": 36, "id": 57, "competence": "4.5.12.3", "question": "Welche Strategie ist im Umgang mit Stakeholdern zu wählen, die wenig Einfluss auf das Projekt und auch wenig Interesse an diesem haben?", "options": {"A": "Informieren und Kontakt halten", "B": "Laufend informieren, Anliegen ernst nehmen", "C": "Minimalen Kontakt halten, beobachten, Interesse zeigen", "D": "Grösste Aufmerksamkeit schenken, einbinden, eng zusammenarbeiten"}, "correct": "C"}, {"number": 37, "id": 51, "competence": "4.5.10.4", "question": "Für die Termin- und Kostenkontrolle reicht üblicherweise eine Gegenüberstellung von Kennzahlen aus. Welche aktuellen Daten sind notwendig, um eine Aussage über die Einhaltung der Projektkosten machen zu können?", "options": {"A": "geplante Dauer", "B": "geplante Kosten", "C": "geplante und effektive Kosten", "D": "geplante und effektive Dauer"}, "correct": "C"}, {"number": 38, "id": 239, "competence": "4.5.12.2", "question": "Die mündliche Kommunikation (face-to-face) ist in der Zusammenarbeit immer noch die effektivste Art. Was ist jedoch ein Nachteil dieser Kommunikationsart?", "options": {"A": "Sie umfasst auch die nonverbale Kommunikation", "B": "Lobbying ist möglich", "C": "Kulturelle Unterschiede können berücksichtigt werden", "D": "Die Gesprächspartner müssen an einen bestimmten Ort sein"}, "correct": "D"}, {"number": 39, "id": 49, "competence": "4.5.10.5", "question": "Die Projektsteuerung ist eine Aufgabe der Projektleitung. Wann sollten entsprechende Massnahmen ergriffen werden?", "options": {"A": "Wenn die Ist-Werte des Projekts mit den Soll-Werten des Projektplans nicht mehr übereinstimmen", "B": "Wenn der Auftraggeber dies anordnet", "C": "In periodischen Abständen, beispielsweise monatlich", "D": "Nach jeder Projektphase"}, "correct": "A"}, {"number": 40, "id": 18, "competence": "4.4.4.4", "question": "Gegenseitiges Vertrauen fördert die gute Zusammenarbeit. Wodurch kann Vertrauen entstehen?", "options": {"A": "klare Vereinbarungen, wie miteinander umgegangen wird", "B": "Delegation von Aufgaben ohne Klärungsmöglichkeit", "C": "klare Regeln und Arbeitsanweisungen zu den Prozessen", "D": "Nichteinbezug der Projektmitarbeitenden in die Entscheidungsfindung"}, "correct": "A"}, {"number": 41, "id": 24, "competence": "4.4.7.2", "question": "Konflikte entstehen in unterschiedlichen Situationen und aus verschiedenen Zusammenhängen. Es werden deshalb mehrere Konfliktarten unterschieden. Bei welchem Konflikt handelt es sich um einen Organisationskonflikt?", "options": {"A": "Ressourcenkonflikt", "B": "Rollenkonflikt", "C": "Wertekonflikt", "D": "Konkurrenzkonflikt"}, "correct": "A"}, {"number": 42, "id": 109, "competence": "4.5.10.3", "question": "Mit welcher Vorgehensweise kann die Projektleistung mit dem Projektplan abgeglichen werden?", "options": {"A": "Differenz zwischen Plankosten und Ist-Kosten ermitteln", "B": "Arbeits- und Beschaffungsfortschritt ermitteln und mit den Plandaten vergleichen", "C": "Zahlungsfortschritt mit dem Zahlungsplan vergleichen", "D": "Stand der Beschaffung mit dem Beschaffungsplan vergleichen"}, "correct": "B"}, {"number": 43, "id": 59, "competence": "4.5.13.2", "question": "Veränderungen im Unternehmen führen in der Übergangsphase bei den Mitarbeitenden zu Unsicherheiten. Was ist eine mögliche Erklärung dazu?", "options": {"A": "Es müssen neue Spielregeln vereinbart werden.", "B": "Neue, ungewohnte Aufgaben müssen übernommen werden.", "C": "Es treten gegenseitige Schuldzuweisungen und Schutzbehauptungen auf.", "D": "Es wird um Nebensächliches gerungen."}, "correct": "B"}, {"number": 44, "id": 74, "competence": "4.4.2.5", "question": "Mit welchem Team sollte der Projektleiter die Risikobewertung durchführen? Mit dem Team, welches …", "options": {"A": "die Aufwandschätzung durchgeführt hat.", "B": "das Pflichtenheft erarbeitet hat.", "C": "die besten Beziehungen zu den Lieferanten hat.", "D": "bei der Risikoanalyse mitgearbeitet hat."}, "correct": "D"}, {"number": 45, "id": 240, "competence": "4.4.7.2", "question": "Welcher der aufgeführten Konflikte wird der Ebene \"Persönliche Konflikte\" (eine involvierte Person) zugeordnet?", "options": {"A": "Ressourcenkonflikt", "B": "Rollenkonflikt", "C": "Abteilungskonflikt", "D": "Kommunikationskonflikt"}, "correct": "B"}, {"number": 46, "id": 241, "competence": "4.3.1.4", "question": "Wozu sind KPI’s (Key Performance Indicators) sinnvoll?", "options": {"A": "Sie machen den Projekterfolg messbar.", "B": "Sie bezeichnen Chancen und Risiken im Projekt.", "C": "Sie zeigen die Handlungsmöglichkeiten des Projektleiters auf.", "D": "Sie erfassen die Anforderungen der Stakeholder."}, "correct": "A"}, {"number": 47, "id": 116, "competence": "4.5.13.2", "question": "Der Mensch als Gewohnheitstier steht in der Regel Veränderungen skeptisch gegenüber. Welche Ursache steht hinter dieser Aussage?", "options": {"A": "Die Mitarbeitenden üben gerne neue Verhaltensregeln ein.", "B": "Veränderungen bringen interessantere Aufgaben.", "C": "Veränderungen sind mit Unsicherheit über die Zukunft verbunden.", "D": "Veränderungen bauen Unklarheiten ab."}, "correct": "C"}, {"number": 48, "id": 242, "competence": "4.5.12.4", "question": "Was ist in der Zusammenarbeit mit den Lieferanten in einem Projekt wichtig?", "options": {"A": "Regelmässiger Austausch, um Abweichungen so früh wie möglich zu erkennen", "B": "Aufnehmen von Anforderungen in Form einer Anforderungsliste", "C": "Herstellen eines Modells und Prüfung der Akzeptanz", "D": "Definition von User Stories durch die Endbenutzer"}, "correct": "A"}, {"number": 49, "id": 78, "competence": "4.4.4.3", "question": "Veränderungen in Unternehmen führen oft auch zu Verunsicherung und Diskussionen im Projekt. Wie sollte sich der Projektleiter in einer heftig geführten Diskussion verhalten?", "options": {"A": "Wer meine Ansicht nicht teilt, wird zum Aussenseiter.", "B": "Immer sein eigenes Tun rechtfertigen", "C": "Das Problem stets an eine höhere Stelle eskalieren.", "D": "Antworten finden, die nicht verletzend sind, und trotzdem den eigenen Standpunkt stärken."}, "correct": "D"}, {"number": 50, "id": 48, "competence": "4.5.9.3", "question": "Der Lieferant legt dem potenziellen Kunden ein schriftliches Angebot vor. Der potenzielle Kunde ist mit dem Angebot einverstanden, wünscht aber für einen Bestandteil eine andere Dimensionierung. Welche Vertragssituation liegt vor?", "options": {"A": "Verbindliches Angebot liegt auf dem Tisch.", "B": "Vertrag ist wirksam zustande gekommen.", "C": "Ursprüngliches Angebot gilt als abgelehnt.", "D": "Lieferant kann mit den Auftragsarbeiten beginnen."}, "correct": "C"}, {"number": 51, "id": 11, "competence": "4.4.1.4", "question": "Die Privatwelt ist Teil der Work-Life-Balance. Welcher der nachstehenden Begriffe wird der Privatwelt zugeordnet?", "options": {"A": "Selbstverwirklichung", "B": "Wohlstand", "C": "Familie", "D": "Bewegung"}, "correct": "C"}, {"number": 52, "id": 9, "competence": "4.3.5.1", "question": "Für Projektteams ist es wichtig, dass sie nicht nur virtuell zusammenarbeiten. Wann ist eine physische Begegnung besonders empfehlenswert?", "options": {"A": "zu Beginn des Projekts, beispielsweise am Kick-off-Meeting", "B": "bei Projektabschluss, beispielweise am Abschlussmeeting", "C": "an den wöchentlichen Projektsitzungen", "D": "an den Sitzungen des Entscheidungsgremiums"}, "correct": "A"}, {"number": 53, "id": 243, "competence": "4.5.4.3", "question": "Bei der für Terminpläne in Projekten mittlerweile üblichen Art der Netzplantechnik unterscheidet man vier mögliche Anordnungsbeziehungen: Normalfolge, Anfangfolge, Endfolge und Sprungfolge. Welche der Antworten beschreibt die Anfangfolge?", "options": {"A": "Vorgang kann anfangen sobald Vorgänger endet.", "B": "Vorgang endet sobald sein Vorgänger endet.", "C": "Vorgang kann enden sobald sein Vorgänger anfängt.", "D": "Vorgang fängt an sobald sein Vorgänger anfängt."}, "correct": "D"}, {"number": 54, "id": 244, "competence": "4.4.1.1", "question": "Der Begriff Work-Life-Balance umfasst die Balance der Arbeitswelt, der Privatwelt und der Eigenwelt. Welche Begriffe sind der Privatwelt zuzuordnen?", "options": {"A": "Leistung und Karriere", "B": "Beziehungen und Kontakte", "C": "Bewegung und Hobby", "D": "Gesundheit und Ernährung"}, "correct": "B"}, {"number": 55, "id": 245, "competence": "4.4.7.2", "question": "Was ist eine wichtige Regel für das Verhalten in Konfliktsituationen?", "options": {"A": "Schwarz-Weiss-Denken", "B": "Nicht im hochemotionalen Zustand Konfliktsituationen diskutieren", "C": "Das Gespräch so schnell als möglich abbrechen und später wieder aufnehmen", "D": "Die Überzeugung, dass \"Reden nicht hilft\", nicht ausser Acht lassen"}, "correct": "B"}, {"number": 56, "id": 246, "competence": "4.3.1.1", "question": "Welche Zusammenhänge existieren zwischen (Unternehmens-)Strategie und Projekten?", "options": {"A": "Die Projekte werden in A-, B- C-Projekte eingeteilt.", "B": "Es bringt Vorteile für Mitarbeiter, welche sich in Projekten engagieren.", "C": "Die Projektlaufzeiten werden durch gemeinsame Terminpläne verkürzt.", "D": "Die strategische Ausrichtung eines Unternehmens wird in Form von Projekten umgesetzt."}, "correct": "D"}, {"number": 57, "id": 10, "competence": "4.3.5.1", "question": "Ein IT-Unternehmen in Mazedonien entwickelt für ein Projekt in der Schweiz Software. Der Projektleiter verfasste die Aufträge schriftlich. Auf seine Mails, wie die Entwicklung voranschreite, erhält er keine Antwort. Welche Ursache führte zu dieser Situation?", "options": {"A": "Es fühlt sich keine Person für die Beantwortung der Mailanfrage zuständig.", "B": "Die Entwickler in Mazedonien sind es sich nicht gewohnt, Aufträge ausschliesslich schriftlich zu erhalten.", "C": "In Mazedonien sind Schulferien. In der Administration arbeiten in dieser Zeit weniger Personen.", "D": "Die Entwickler sind terminlich in Verzug und arbeiten intensiv an der Fertigstellung."}, "correct": "B"}, {"number": 58, "id": 77, "competence": "4.4.4.4", "question": "Durch welche Eigenschaft zeichnet sich die Offenheit eines Projektleiters aus?", "options": {"A": "wartet auf die Initiative anderer", "B": "motiviert Minderheiten, ihre Meinung zu sagen", "C": "verhindert Diskussionen in Teamsitzungen", "D": "orientiert sich an den vorhandenen Machtstrukturen"}, "correct": "B"}, {"number": 59, "id": 70, "competence": "4.3.5.1", "question": "Welches Verhalten eines Projektteammitgliedes sollte der Projektleiter missbilligen? Das Teammitglied …", "options": {"A": "kennt die Corporate Governance Regeln und hält sich daran.", "B": "kritisiert die Arbeiten der Teammitglieder wegen ihrer kulturellen Herkunft.", "C": "kleidet sich gemäss den Normen und Gepflogenheiten des Landes.", "D": "verhält sich in Diskussionen entsprechend den kulturellen Gepflogenheiten."}, "correct": "B"}, {"number": 60, "id": 58, "competence": "4.5.12.3", "question": "Was erarbeitet der Projektleiter, wenn er die für das Projekt relevanten internen und externen Stakeholder ermitteln muss?", "options": {"A": "eine Projektumfeldanalyse", "B": "einen Kommunikationsplan", "C": "einen Projektplan", "D": "einen Sitzungsplan"}, "correct": "A"}];
+    const OPEN_QUESTIONS = [{"number": 1, "id": 38, "competence": "4.4.3.3", "question": "In einem Umzugsprojekt wurde die Zuteilung der neuen Büros vorgenommen und soll nun den betroffenen Personen kommuniziert werden. Führen Sie drei vom Umzug betroffene Gruppen (Stakeholder) auf und geben Sie zu jeder Gruppe eine zweckmässige Kommunikationsart an.", "solution": "        Betroffene Gruppen                        Kommunikationsart\n  1     Mitglieder der Geschäftsleitung           persönliches Gespräch\n  2     Abteilungsleiter                          Information durch Vorgesetzte an Sitzung\n  3     Mitarbeitende                             Information durch Vorgesetzte an Sitzung\n  4     alle Angestellten                         zzgl. Brief von HR", "gradingHint": "je korrekt genannter Gruppe ½ Punkt, je korrekter Kommunikationsart ½ Punkt", "maxPoints": 3}, {"number": 2, "id": 122, "competence": "4.4.6.5", "question": "Lessons Learned unterstützt Projektleiter dabei, aus vergangenen Projektsituationen Erkenntnisse abzuleiten. Formulieren Sie drei Erkenntnisse.", "solution": "1. Fehler vermeiden\n\n2. Risiken verringern\n\n3. Chancen nutzen\n\n4. Projekt-Qualität steigern", "gradingHint": "je korrekt formulierte Erkenntnis 1 Punkt", "maxPoints": 3}, {"number": 3, "id": 20, "competence": "4.5.5.2", "question": "Die Mitglieder des Projektteams bleiben bei einer Matrixorganisation in die Linienorganisation eingebunden. Beschreiben Sie in Stichworten zwei Vorteile sowie einen Nachteil dieser Projektorganisationsform.", "solution": "Vorteile\n\n1. flexibler Personaleinsatz ist möglich\n\n2. fachliche Weiterbildung ist eher gewährleistet\n\n3. Spezialwissen und besondere Erfahrungen können gezielt von einem Projekt zum nächsten transferiert werden.\n\n4. Mitarbeitende werden nicht vollständig aus ihrer Stammorganisation herausgelöst. Sie haben ein grösseres Sicherheitsgefühl.\n\nNachteile\n\n1. aufwendige Koordination\n\n2. erheblicher Personalaufwand für die Projektleitung\n\n3. Gefahr von Kompetenzkonflikten zwischen Linie und Projekt", "gradingHint": "je korrektem Vor- oder Nachteil je 1 Punkt", "maxPoints": 3}, {"number": 4, "id": 15, "competence": "4.4.10.5", "question": "Beschreiben Sie in 1-2 Sätzen anhand einer konkreten Situation eine mögliche Ursache für mangelhafte Effizienz im Projekt.", "solution": "1. Aufwand für die Arbeitspakete wurde nicht angemessen eingeschätzt.\n\n2. Sicherung und Kontrolle der Qualität der Ergebnisse erfolgt zu spät.\n\n3. Arbeitspakete sind nicht klar gegeneinander abgegrenzt und Schnittstellen sind unzureichend definiert.\n\n4. Ressourcenverbrauch wegen wenig effektivem Detaillierungsgrad\n\n5. Wünsche der Stakeholder werden umgesetzt, ohne einen definierten Änderungsprozess durchlaufen zu haben.", "gradingHint": "für die korrekte Beschreibung einer Ursache 3 Punkte", "maxPoints": 3}, {"number": 5, "id": 27, "competence": "4.5.12.1", "question": "Die Stakeholderanalyse ist eine bewährte Technik zur angemessenen Betrachtung der Stakeholder und Berücksichtigung ihrer Interessen. Worin unterstützt sie die Projektarbeit? Beschreiben Sie drei Unterstützungsfunktionen in jeweils 1-2 Sätzen.", "solution": "1. Sie hilft bei der Projektzieldefintion, indem die verschiedenen Sichtweisen der Beteiligten und Betoffenen von Anfang berücksichtigt werden.\n\n2. Sie liefert Informationen zu den Beteiligten und Betroffenen, die bei den Massnahmen des Projektmarketings zu berücksichtigen sind.\n\n3. Sie hilft, Risiken und Konflikte zu vermeiden, indem sie mögliche Einflussnahmen auf das Projekt betrachtet und das Projektmanagement dabei unterstützt, proaktiv Massnahmen zu ergreifen.", "gradingHint": "je korrekt beschriebener Unterstützungsfunktion 1 Punkt", "maxPoints": 3}, {"number": 6, "id": 123, "competence": "4.3.2.2", "question": "Sie leiten ein Projekt innerhalb eines Programms. Beschreiben Sie 3 Abhängigkeiten zwischen Ihrem Projekt und dem Programm.", "solution": "1. Das Programm gibt gemeinsame Ziele vor.\n\n2. Das Programm gibt Termine/Meilensteine vor.\n\n3. Sie müssen dem Programm rapportieren (Kosten, Termine, Ergebnisse).\n\n4. Sie sind in der Organisation des Programmes eingebunden (Führungsteam, Fachteam)\n\n5. Gemeinsames Marketing, Web-Auftritt, Kommunikation", "gradingHint": "je korrekt beschriebenem Abhängigkeit 1 Punkt", "maxPoints": 3}, {"number": 7, "id": 124, "competence": "4.4.3.1", "question": "Nennen Sie 3 Voraussetzungen für erfolgreiche Projektsitzungen.", "solution": "1. Einladung mit Traktandenliste, Termin und Ort\n\n2. Protokoll der vorangegangenen Sitzung rechtzeitig versenden\n\n3. Ziele, Schwerpunkte der Sitzung zu Beginn verkünden\n\n4. Pünktlicher Beginn der Sitzung\n\n5. Teilnehmende sind vorbereitet\n\n6. Visualisierung der Themen", "gradingHint": "je korrekt genannter Voraussetzung 1 Punkt", "maxPoints": 3}, {"number": 8, "id": 14, "competence": "4.4.9.2", "question": "Bei der Konfliktprävention und der Konfliktbearbeitung ist eine gute Gesprächsführung wichtig. Beschreiben Sie drei nützliche Kommunikationsregeln, welche eine wichtige Grundlage für eine erfolgreiche Gesprächsführung sind.", "solution": "1. Sprechen Sie per \"Ich\"\n\n2. Leiten Sie ihre Frage mit einer Begründung ein\n\n3. Interpretieren Sie nicht den Anderen\n\n4. Vermeiden Sie Verallgemeinerungen (immer, nie, überall...)\n\n5. Hören Sie dem Anderen zu und versuchen Sie, ihn zu verstehen\n\n6. Sprechen Sie Anwesende direkt an\n\n7. Seien Sie ehrlich mit Ihren Äusserungen", "gradingHint": "Pro korrekte Kommunikationsregel 1 Punkt", "maxPoints": 3}, {"number": 9, "id": 125, "competence": "4.5.1.4", "question": "Nennen Sie 3 Themen, welche bei der Wahl des Projektmanagement-Ansatz relevant sein können.", "solution": "1. Inhalt und Umfang\n\n2. Leistungskriterien\n\n3. Qualitätsaspekte\n\n4. Organisation\n\n5. Kommunikation, Dokumentation\n\n6. Ressourcen\n\n7. Planung und Stakeholder-Ansatz", "gradingHint": "je korrektem genanntem Thema 1 Punkt", "maxPoints": 3}, {"number": 10, "id": 51, "competence": "4.5.6.3", "question": "Nennen Sie drei Techniken zur Verifikation (Überprüfung) der Qualität von Projektergebnissen.", "solution": "1. Checklisten\n\n2. Audits\n\n3. Reviews\n\n4. Tests\n\n5. Leistungsmessung\n\n6. Simulation\n\n7. Walktrough\n\n8. Inspektion", "gradingHint": "je korrekt benannter Technik 1 Punkt", "maxPoints": 3}, {"number": 11, "id": 48, "competence": "4.5.3.2", "question": "Wozu wird ein Projektstrukturplan (PSP) erstellt? Beschreiben Sie in Stichworten drei wesentliche Gründe.", "solution": "1. guten Überblick über den Leistungsumfang\n\n2. zwecks Überprüfung der Abgeschlossenheit und Vollständigkeit der Arbeitspakete\n\n3. Basis für die Erstellung des Ablauf- und Terminplans", "gradingHint": "je korrektem Grund 1 Punkt", "maxPoints": 3}, {"number": 12, "id": 57, "competence": "4.5.12.1", "question": "Der Umgang mit den Stakeholdern ist für den Projekterfolg wichtig. Nennen Sie drei Vorgehensschritte, welche Klarheit schaffen, wer die Stakeholder sind und wie sie sich in Bezug auf das Projekt verhalten werden.", "solution": "1. Stakeholder identifizieren\n\n2. Bedürfnisse der Stakeholder ermitteln (Analyse der Stakeholder)\n\n3. Einfluss der Stakeholder bestimmen (Einfluss-Matrix)", "gradingHint": "je korrekt genanntem Schritt 1 Punkt", "maxPoints": 3}, {"number": 13, "id": 32, "competence": "4.3.2.1", "question": "Es gibt markante Unterschiede zwischen der Stammorganisation in einem Unternehmen und der Projektorganisation. Zeigen Sie drei dieser Unterschiede in Stichworten auf.", "solution": "1. Organisation auf Zeit (Projekt) vs. Organisation auf Dauer (Linie)\n\n2. geregelte Kommunikationswege (Linie) vs. unkonventionelle Kommunikationswege (Projekt)\n\n3. Stellen und Funktionen (Linie) vs. Rollen (Projekt)", "gradingHint": "je korrektem Unterschied 1 Punkt", "maxPoints": 3}, {"number": 14, "id": 40, "competence": "4.4.5.4", "question": "Beim Anwenden des Laissez-Faire-Führungsstils greift der Projektleiter kaum bis gar nicht in das Geschehen ein. Beschreiben Sie in Stichworten drei Vorteile dieses Führungsstils.", "solution": "1. Projektmitarbeitende haben grosse Freiheiten\n\n2. fördert die Kreativität der Projektmitarbeitenden\n\n3. fördert die Motivation\n\n4. verlangt von den Projektmitarbeitenden selbstständiges Arbeiten", "gradingHint": "je korrekt beschriebenem Vorteil je 1 Punkt", "maxPoints": 3}, {"number": 15, "id": 44, "competence": "4.4.9.4", "question": "Ein Projektleiter verhandelt mehr als ihm bewusst ist. Oft sind es verdeckte Verhandlungssituationen. Beschreiben Sie in Stichworten drei solcher Situationen, die in Projekten anzutreffen sind.", "solution": "1. Flurgespräche, die Verbindlichkeit annehmen\n\n2. Mailanfragen, welche zu einer Vereinbarung werden\n\n3. spontane Telefonanrufe, die über den Informationsaustausch hinausgehen\n\n4. kleine oder grössere Bitten an den Projektleiter, dass er für jemanden etwas tun sollte (Stellungnahmen)\n\n5. Missbrauch des E-Mails als Chat bis der Sender sein Ziel beim Projektleiter erreicht oder ein Zugeständnis erhalten hat", "gradingHint": "je korrekte Beschreibung 1 Punkt", "maxPoints": 3}, {"number": 16, "id": 126, "competence": "4.5.10.2", "question": "Beschreiben Sie 3 Themen, welche im Kickoff-Meeting eines neuen Projektes unbedingt behandelt werden sollen.", "solution": "1. Projektziele\n\n2. Erwartete Ergebnisse, Erwartung der Stakeholder\n\n3. Projektorganisation, Rollen und Verantwortung\n\n4. Zeitplan, Meilensteinplan\n\n5. Chancen und Risiken", "gradingHint": "je korrekt genanntes Thema 1 Punkt", "maxPoints": 3}, {"number": 17, "id": 12, "competence": "4.4.7.2", "question": "Ein Konflikt ist eine Interaktion zwischen Personen, Gruppen oder Organisationen, bei der mindestens ein Akteur Unvereinbarkeit mit dem anderen erlebt. Eine der möglichen Konfliktarten ist der Ressourcenkonflikt. Beschreiben Sie in 1-2 Sätzen die häufigste Ursache für einen Ressourcenkonflikt.", "solution": "In einer Organisation werden mehrere Projekte durchgeführt, die alle auf dieselben Ressourcen zugreifen. Verknappen sich die Ressourcen, kann es zu Verteilungskämpfen kommen.", "gradingHint": "Nur wenn die Antwort korrekt ist, können 3 Punkte vergeben werden (keine Teilpunkte).", "maxPoints": 3}, {"number": 18, "id": 4, "competence": "4.3.4.2", "question": "Zu Beginn des Projekts werden dessen Stakeholder identifiziert und analysiert. Listen Sie drei Personen oder Personengruppen eines Projekts auf, welche in jedem Projekt als Stakeholder von Anfang an feststehen.", "solution": "1. Auftraggeber (Personen und Organisationen)\n\n2. Auftragnehmer (Personen und Organisationen)\n\n3. Projektleitende\n\n4. Projektmitarbeitende\n\n5. Anwender / Betroffene des Projektergebnisses", "gradingHint": "je korrekt genanntem Stakeholder 1 Punkt", "maxPoints": 3}, {"number": 19, "id": 13, "competence": "4.4.8.2", "question": "Kreativitätstechniken machen sich die Synergiewirkung des Teams bei der Kreation von Ideen zunutze. Listen Sie 3 Kreativitätstechniken auf, welche bei der Problemlösung und Ideenfindung in Gruppen angewendet werden können.", "solution": "1. Brainstorming\n\n2. Brainwriting\n\n3. Kartenabfrage\n\n4. Synektik\n\n5. Mindmapping", "gradingHint": "je korrekt genannter Technik 1 Punkt", "maxPoints": 3}, {"number": 20, "id": 121, "competence": "4.3.4.1", "question": "Mit Vorteil verfügt man bereits zu Beginn des Projekts über Kenntnisse zu den Stakeholdern und ihrer Interessen. Nennen Sie drei Prozessschritte des Stakeholder-Management?", "solution": "1. Stakeholder identifizieren\n\n2. Stakeholder analysieren\n\n3. Stakeholder bewerten\n\n4. Stakeholder beeinflussen/steuern", "gradingHint": "je korrekt genannter Schritt 1 Punkt", "maxPoints": 3}, {"number": 21, "id": 118, "competence": "4.5.12.2", "question": "Mithilfe von einigen Angaben aus der Stakeholderanalyse kann der Projektleiter einen Kommunikationsplan erstellen. Welche drei Angaben unterstützen den Projektleiter bei der Erstellung des Kommunikationsplan?", "solution": "1. 1. Warum, wozu muss eine Kommunikation erfolgen (Ziel Bsp. Angleichung von Informationsständen, Schaffung/Steigerung der Akzeptanz, Diskussion verschiedener Meinungen, Darstellung von Projekterfolgen,...)\n\n2. 2. Was soll kommuniziert werden, wie viele Details werden benötigt (was ist in welchem Umfang und Detaillierungsgrad Gegenstand der Kommunikation)\n\n3. 3. In welcher Regelmässigkeit soll die Kommunikation erfolgen (wann, wie oft wird kommuniziert respektive eine Information verteilt; Zeitpunkt, Periodizität)\n\n4. 4. Wie (in welcher Form) wird kommuniziert (welches Medium; mündlich, Berichtswesen, Einsicht in Dokumentation, spez. Projektmarketingmassnahmen, Datenaustausch über gem. Laufwert,...)\n\n5. 5. Durch wen wird kommuniziert\n\n6. 6. Wer soll informiert werden / mit wem soll kommuniziert werden (Empfänger/Stakeholder)\n\n7. 7. Wo (und in welchem Rahmen soll informiert/kommuniziert werden (z.Bsp. Sitzung, Podiumsgespräch, Medienkonferenz,...)", "gradingHint": "je Angabe 1 Punkt", "maxPoints": 3}, {"number": 22, "id": 18, "competence": "4.5.3.1", "question": "Warum ist es wichtig, die Abgrenzung des Projekts mit dem Auftraggeber zu klären? Formulieren Sie ihre Antwort in 1-2 Sätzen.", "solution": "Variante A    Die Projektgrenze ermöglicht, dass der Projektinhalt zuverlässig bearbeitet werden kann. Die Definition der Projektgrenze hilft, unrealistische Erwartungen und Missverständnissen vorzubeugen.\n\nVariante B    Die Projektdefinition (Projektscope festlegen) als Teil des Projektmanagements dient der Sicherstellung, dass im Projekt genau die Aufgaben durchgeführt werden, die zum erfolgreichen Abschluss notwendig sind.", "gradingHint": "bei sinngemässer Beschreibung 3 Punkte", "maxPoints": 3}, {"number": 23, "id": 64, "competence": "4.5.7.2", "question": "Was ist die Voraussetzung für eine korrekte Kostenplanung im Projekt und welches sind die zwei wichtigsten Kostenarten, welche in der Regel normalerweise unterschieden werden?", "solution": "1. Voraussetzung sind ein Terminplan und ein Einsatzmittelplan\n\n2. Kostenarten: Personalkosten\n\n3. Kostenarten: Sachmittelkosten", "gradingHint": "je vollständige Antwort 1,5 Punkte", "maxPoints": 3}, {"number": 24, "id": 10, "competence": "4.4.5.4", "question": "Für das Führen von Personen gibt es nicht den einzig richtigen Führungsstil. Es werden zwei Grundorientierungen im Führungsverhalten unterschieden: Sachorientierung und Beziehungsorientierung. Woran richtet sich der sachorientierte Führungsstil aus?", "solution": "Ausrichtung an den spezifischen Fachanforderungen", "gradingHint": "für korrekte Ausrichtung 3 Punkte", "maxPoints": 3}, {"number": 25, "id": 127, "competence": "4.4.10.3", "question": "Ihr Team arbeitet unter Terminzwang und Stress auf einen Meilenstein hin. Mit welchen drei Massnahmen können Sie Ihr Team unterstützen?", "solution": "1. Abschirmen gegen externe Einflüsse (Organisation, Stakeholder, andere Projekte)\n\n2. Eigenes Projektbüro\n\n3. Klare Abgrenzung der Arbeitspakete\n\n4. Bereitstellen der benötigten Infrastruktur", "gradingHint": "je korrekt genannte Massnahme 1 Punkt", "maxPoints": 3}, {"number": 26, "id": 128, "competence": "4.5.1.2", "question": "Nennen Sie 3 Möglichkeiten, wie Lessons Learned in die Organisation verteilt werden können.", "solution": "1. Workshops\n\n2. Intranet, Wissensnetzwerke, LL-Datenbank\n\n3. interne soziale Netzwerke\n\n4. Mail", "gradingHint": "je korrekt genannte Möglichkeit 1 Punkt", "maxPoints": 3}, {"number": 27, "id": 129, "competence": "4.4.6.2", "question": "Nennen Sie 3 Massnahmen, um die Zusammenarbeit innerhalb eines Projektes zu fördern.", "solution": "1. Gemeinsames Projektbüro\n\n2. Teambildungsevent, Meilenstein-Apéro\n\n3. Gemeinsame Workshops\n\n4. Kickoff Meeting", "gradingHint": "je korrekter Massnahme 1 Punkt", "maxPoints": 3}, {"number": 28, "id": 130, "competence": "4.5.11.3", "question": "Welches sind die 2 wichtigsten Parameter zur Erhebung des Risikopotential?", "solution": "1. Eintrittswahrscheinlichkeit\n\n2. Schadenspotential (Auswirkung, Konsequenzen)", "gradingHint": "Je korrekte Antwort 1,5 Punkte", "maxPoints": 3}, {"number": 29, "id": 50, "competence": "4.5.5.3", "question": "Nennen Sie drei wichtige Projektmanagement-Prozesse und geben Sie dazu jeweils ein in diesem Prozess einsetzbares Tool oder eine einsetzbare Vorgehensweise an.", "solution": "        PM-Prozess             Tool, Vorgehensweise\n  1     Planung                Meilensteinplan, Balkendiagramm (GANTT), Netzplan, Projekt-\n                               strukturplan, Meilenstein-Trendanalyse\n  2     Kommunikation          Kommunikationsplan, Sitzungen, Telefonate, elektronische\n                               Medien, Dokumentenaustausch\n  3     Überwachung und        Reviews, Fortschrittskontrolle, Reporting, Verifikation und Va-\n        Steuerung              lidierung, Änderungswesen, Korrekturmassnahmen, Planüber-\n                               arbeitung\n  4     Projektabschluss       Abschlussmeeting intern und mit Kunde, Abschlussbericht,\n                               Demobilisierung, Abschliessen der Projektadministration,\n                               Übergabe des Projekts an Benutzer und Betreuungseinheit", "gradingHint": "je korrekt genanntem Prozess und Tool bzw. Vorgehensweise ½ Punkt", "maxPoints": 3}, {"number": 30, "id": 21, "competence": "4.5.6.2", "question": "Zur Qualitätssicherung der Projektergebnisse werden verschiedene Prüftechniken eingesetzt. Prüftechniken können in drei Kategorien eingeteilt werden; statische Prüfung, dynamische Prüfung und Simulation. Welche zwei Prüftechniken werden bei der Kategorie \"dynamische Prüfung\" eingesetzt?", "solution": "1. Test\n\n2. Leistungsmessung", "gradingHint": "je korrekte Prüftechnik 1.5 Punkte", "maxPoints": 3}];
+    const STORAGE_KEY = "ipma_pmld_combined_v3";
+
+    let state = {
+      mode: "practice",
+      filter: "all",
+      activeType: "mc",
+      activeIndex: 0,
+      mcAnswers: {},
+      openAnswers: {},
+      openScores: {},
+      flags: {},
+      submitted: false,
+      secondsLeft: 180 * 60,
+      overviewCollapsed: false
+    };
+
+    let timerHandle = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatHMS(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("timerDisplay");
+      document.getElementById("timerText").textContent = formatHMS(state.secondsLeft);
+      el.classList.toggle("low", state.mode === "exam" && state.secondsLeft <= 600);
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (state.mode !== "exam" || state.submitted) return;
+      timerHandle = setInterval(() => {
+        if (state.secondsLeft > 0) {
+          state.secondsLeft--;
+          updateTimerUI();
+          if (state.secondsLeft % 5 === 0) saveState();
+        } else {
+          stopTimer();
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.getElementById("modePractice").classList.toggle("active", mode === "practice");
+      document.getElementById("modeExam").classList.toggle("active", mode === "exam");
+      if (mode === "exam" && !state.submitted) startTimer();
+      else stopTimer();
+      updateTimerUI();
+      saveState();
+      render();
+    }
+
+    function getNavSequence() {
+      const seq = [];
+      if (state.filter === "all" || state.filter === "mc") {
+        MC_QUESTIONS.forEach((_, pos) => seq.push({ type: "mc", pos }));
+      }
+      if (state.filter === "all" || state.filter === "open") {
+        OPEN_QUESTIONS.forEach((_, pos) => seq.push({ type: "open", pos }));
+      }
+      return seq;
+    }
+
+    function renderOverview() {
+      const mcBlock = document.getElementById("mcOverviewBlock");
+      const openBlock = document.getElementById("openOverviewBlock");
+      mcBlock.style.display = state.filter === "open" ? "none" : "block";
+      openBlock.style.display = state.filter === "mc" ? "none" : "block";
+
+      const mcFlow = document.getElementById("mcPillFlow");
+      mcFlow.innerHTML = `<span class="section-label">MC Questions</span>`;
+      MC_QUESTIONS.forEach((q, pos) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-pill";
+        btn.textContent = q.number;
+        const ans = state.mcAnswers[q.number];
+        if (ans) btn.classList.add("answered");
+        if ((state.mode === "practice" || state.submitted) && ans) {
+          btn.classList.add(ans === q.correct ? "practice-ok" : "practice-err");
+        }
+        if (state.flags["mc-" + q.number]) btn.classList.add("flagged");
+        if (state.activeType === "mc" && state.activeIndex === pos) btn.classList.add("current");
+        btn.onclick = () => goToQuestion("mc", pos);
+        mcFlow.appendChild(btn);
+      });
+
+      const openFlow = document.getElementById("openPillFlow");
+      openFlow.innerHTML = `<span class="section-label">Open Questions</span>`;
+      OPEN_QUESTIONS.forEach((q, pos) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-pill";
+        btn.textContent = q.number;
+        const txt = (state.openAnswers[q.number] || "").trim();
+        if (txt.length > 0) btn.classList.add("answered");
+        if (state.flags["open-" + q.number]) btn.classList.add("flagged");
+        if (state.activeType === "open" && state.activeIndex === pos) btn.classList.add("current");
+        btn.onclick = () => goToQuestion("open", pos);
+        openFlow.appendChild(btn);
+      });
+    }
+
+    function goToQuestion(type, pos) {
+      state.activeType = type;
+      state.activeIndex = pos;
+      document.getElementById("resultsPanel").classList.remove("show");
+      document.getElementById("questionView").style.display = "block";
+      saveState();
+      render();
+    }
+
+    function render() {
+      if (state.filter === "mc" && state.activeType !== "mc") {
+        state.activeType = "mc";
+        state.activeIndex = 0;
+      } else if (state.filter === "open" && state.activeType !== "open") {
+        state.activeType = "open";
+        state.activeIndex = 0;
+      }
+
+      renderOverview();
+
+      const seq = getNavSequence();
+      const seqPos = seq.findIndex(item => item.type === state.activeType && item.pos === state.activeIndex);
+      document.getElementById("btnPrev").disabled = seqPos <= 0;
+      document.getElementById("btnNext").disabled = seqPos < 0 || seqPos >= seq.length - 1;
+
+      const flagKey = state.activeType === "mc"
+        ? "mc-" + MC_QUESTIONS[state.activeIndex].number
+        : "open-" + OPEN_QUESTIONS[state.activeIndex].number;
+      const flagBtn = document.getElementById("btnFlag");
+      flagBtn.classList.toggle("active", !!state.flags[flagKey]);
+      flagBtn.textContent = state.flags[flagKey] ? "⚑ Markiert" : "⚑ Markieren";
+
+      if (state.activeType === "mc") {
+        const q = MC_QUESTIONS[state.activeIndex];
+        document.getElementById("qIndicator").textContent = `Kompetenz Indikator: ${q.competence}`;
+        document.getElementById("qSubmeta").textContent = `MC Frage ${q.number} / 60 · ID ${q.id}`;
+        document.getElementById("qPrompt").textContent = q.question;
+        document.getElementById("mcArea").style.display = "block";
+        document.getElementById("openArea").style.display = "none";
+
+        const chosen = state.mcAnswers[q.number];
+        const showCorrection = (state.mode === "practice" && !!chosen) || state.submitted;
+
+        const optsDiv = document.getElementById("mcOptions");
+        optsDiv.innerHTML = "";
+        ["A", "B", "C", "D"].forEach(k => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mc-option";
+          if (chosen === k) btn.classList.add("selected");
+          if (showCorrection) {
+            if (k === q.correct) btn.classList.add("correct");
+            else if (chosen === k && chosen !== q.correct) btn.classList.add("wrong");
+          }
+          btn.innerHTML = `<span class="checkbox-box">${chosen === k || (showCorrection && k === q.correct) ? "✓" : ""}</span><span class="mc-opt-label"></span>`;
+          btn.querySelector(".mc-opt-label").textContent = q.options[k];
+          btn.onclick = () => {
+            if (state.submitted && state.mode === "exam") return;
+            state.mcAnswers[q.number] = k;
+            saveState();
+            render();
+          };
+          optsDiv.appendChild(btn);
+        });
+
+        const fb = document.getElementById("mcFeedback");
+        if (showCorrection && chosen) {
+          fb.className = "feedback-banner show " + (chosen === q.correct ? "ok" : "err");
+          fb.textContent = chosen === q.correct
+            ? `Richtig! Antwort ${q.correct} ist korrekt.`
+            : `Falsch. Richtige Antwort: ${q.correct} – ${q.options[q.correct]}`;
+        } else {
+          fb.className = "feedback-banner";
+        }
+      } else {
+        const q = OPEN_QUESTIONS[state.activeIndex];
+        document.getElementById("qIndicator").textContent = `Kompetenz Indikator: ${q.competence}`;
+        document.getElementById("qSubmeta").textContent = `Offene Frage ${q.number} / 30 · ID ${q.id} · max. ${q.maxPoints} Punkte`;
+        document.getElementById("qPrompt").textContent = q.question;
+        document.getElementById("mcArea").style.display = "none";
+        document.getElementById("openArea").style.display = "block";
+
+        const ta = document.getElementById("openTextarea");
+        ta.value = state.openAnswers[q.number] || "";
+        ta.disabled = state.submitted && state.mode === "exam";
+
+        document.getElementById("solutionText").textContent = q.solution;
+        document.getElementById("gradingHint").textContent = "Bewertungshinweis: " + q.gradingHint;
+
+        const solBox = document.getElementById("solutionBox");
+        const toggleBtn = document.getElementById("btnToggleSolution");
+        if (state.submitted) {
+          solBox.classList.add("show");
+          toggleBtn.style.display = "none";
+        } else {
+          toggleBtn.style.display = "inline-block";
+          if (state.mode === "exam") {
+            solBox.classList.remove("show");
+            toggleBtn.textContent = "Musterlösung (erst nach Prüfungsende)";
+            toggleBtn.disabled = true;
+          } else {
+            toggleBtn.disabled = false;
+            toggleBtn.textContent = solBox.classList.contains("show") ? "Musterlösung ausblenden" : "Musterlösung anzeigen";
+          }
+        }
+
+        const chips = document.getElementById("selfScoreChips");
+        chips.innerHTML = "";
+        [0, 0.5, 1, 1.5, 2, 2.5, 3].forEach(val => {
+          const c = document.createElement("button");
+          c.type = "button";
+          c.className = "score-chip" + (state.openScores[q.number] === val ? " active" : "");
+          c.textContent = String(val).replace(".", ",");
+          c.onclick = () => {
+            state.openScores[q.number] = val;
+            saveState();
+            render();
+          };
+          chips.appendChild(c);
+        });
+      }
+    }
+
+    function finishExam() {
+      state.submitted = true;
+      stopTimer();
+      saveState();
+      render();
+      showResults();
+    }
+
+    function showResults() {
+      document.getElementById("questionView").style.display = "none";
+      document.getElementById("resultsPanel").classList.add("show");
+
+      let mcScore = 0;
+      MC_QUESTIONS.forEach(q => {
+        if (state.mcAnswers[q.number] === q.correct) mcScore++;
+      });
+      let openScore = 0;
+      OPEN_QUESTIONS.forEach(q => {
+        if (typeof state.openScores[q.number] === "number") openScore += state.openScores[q.number];
+      });
+      const total = mcScore + openScore;
+      const pct = Math.round((total / 150) * 100);
+
+      document.getElementById("scoreSummary").innerHTML = `
+        <div class="score-box"><div class="lbl">Gesamtpunktzahl</div><div class="val">${total} / 150 (${pct}%)</div></div>
+        <div class="score-box"><div class="lbl">MC-Fragen</div><div class="val">${mcScore} / 60</div></div>
+        <div class="score-box"><div class="lbl">Offene Fragen (Selbstbewertung)</div><div class="val">${openScore} / 90</div></div>
+      `;
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const f = document.getElementById("reviewFilter").value;
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+
+      if (f === "all" || f === "mc" || f === "wrong") {
+        MC_QUESTIONS.forEach(q => {
+          const chosen = state.mcAnswers[q.number];
+          const ok = chosen === q.correct;
+          if (f === "wrong" && ok) return;
+          const div = document.createElement("div");
+          div.className = "review-item " + (ok ? "ok" : "err");
+          div.innerHTML = `
+            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">MC Frage ${q.number} · ID ${q.id} · Kompetenz ${q.competence}</div>
+            <div style="font-weight:600;margin-bottom:6px;"></div>
+            <div style="font-size:0.87rem;">
+              Deine Antwort: <strong>${chosen ? chosen + " – " + q.options[chosen] : "Keine"}</strong><br/>
+              Richtige Antwort: <strong style="color:var(--success);">${q.correct} – ${q.options[q.correct]}</strong>
+            </div>
+          `;
+          div.querySelector("div:nth-child(2)").textContent = q.question;
+          list.appendChild(div);
+        });
+      }
+
+      if (f === "all" || f === "open") {
+        OPEN_QUESTIONS.forEach(q => {
+          const ans = (state.openAnswers[q.number] || "").trim();
+          const sc = state.openScores[q.number];
+          const div = document.createElement("div");
+          div.className = "review-item open";
+          div.innerHTML = `
+            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:4px;">Offene Frage ${q.number} · ID ${q.id} · ${q.competence} · Bewertung: ${sc !== undefined ? sc + " / 3" : "offen"}</div>
+            <div style="font-weight:600;margin-bottom:6px;"></div>
+            <div style="font-size:0.86rem;margin-bottom:6px;"><strong>Deine Antwort:</strong> <span class="u-ans"></span></div>
+            <details>
+              <summary style="cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--slate);">Lösungsansätze &amp; Bewertungshinweis anzeigen</summary>
+              <pre style="white-space:pre-wrap;font-family:inherit;font-size:0.85rem;margin:8px 0 4px;"></pre>
+              <div style="font-size:0.8rem;color:var(--muted);"></div>
+            </details>
+          `;
+          div.querySelector("div:nth-child(2)").textContent = q.question;
+          div.querySelector(".u-ans").textContent = ans || "Keine Antwort eingegeben";
+          div.querySelector("pre").textContent = q.solution;
+          div.querySelector("details div").textContent = "Bewertung: " + q.gradingHint;
+          list.appendChild(div);
+        });
+      }
+    }
+
+    document.getElementById("modePractice").onclick = () => setMode("practice");
+    document.getElementById("modeExam").onclick = () => setMode("exam");
+    document.getElementById("compFilter").onchange = (e) => {
+      state.filter = e.target.value;
+      saveState();
+      render();
+    };
+    document.getElementById("btnCollapse").onclick = () => {
+      state.overviewCollapsed = !state.overviewCollapsed;
+      document.getElementById("overviewBody").style.display = state.overviewCollapsed ? "none" : "block";
+      document.getElementById("btnCollapse").textContent = state.overviewCollapsed ? "⌄" : "⌃";
+    };
+    document.getElementById("btnPrev").onclick = () => {
+      const seq = getNavSequence();
+      const idx = seq.findIndex(i => i.type === state.activeType && i.pos === state.activeIndex);
+      if (idx > 0) goToQuestion(seq[idx - 1].type, seq[idx - 1].pos);
+    };
+    document.getElementById("btnNext").onclick = () => {
+      const seq = getNavSequence();
+      const idx = seq.findIndex(i => i.type === state.activeType && i.pos === state.activeIndex);
+      if (idx >= 0 && idx < seq.length - 1) goToQuestion(seq[idx + 1].type, seq[idx + 1].pos);
+    };
+    document.getElementById("btnFlag").onclick = () => {
+      const key = state.activeType === "mc"
+        ? "mc-" + MC_QUESTIONS[state.activeIndex].number
+        : "open-" + OPEN_QUESTIONS[state.activeIndex].number;
+      if (state.flags[key]) delete state.flags[key];
+      else state.flags[key] = true;
+      saveState();
+      render();
+    };
+    document.getElementById("btnFinish").onclick = finishExam;
+    document.getElementById("btnBackToQuestions").onclick = () => {
+      document.getElementById("resultsPanel").classList.remove("show");
+      document.getElementById("questionView").style.display = "block";
+    };
+    document.getElementById("reviewFilter").onchange = renderReviewList;
+    document.getElementById("btnReset").onclick = () => {
+      if (!confirm("Alle Antworten, Selbstbewertungen und den Timer zurücksetzen?")) return;
+      state = {
+        mode: state.mode,
+        filter: state.filter,
+        activeType: state.filter === "open" ? "open" : "mc",
+        activeIndex: 0,
+        mcAnswers: {},
+        openAnswers: {},
+        openScores: {},
+        flags: {},
+        submitted: false,
+        secondsLeft: 180 * 60,
+        overviewCollapsed: false
+      };
+      document.getElementById("resultsPanel").classList.remove("show");
+      document.getElementById("questionView").style.display = "block";
+      saveState();
+      updateTimerUI();
+      if (state.mode === "exam") startTimer();
+      render();
+    };
+    document.getElementById("openTextarea").addEventListener("input", (e) => {
+      const q = OPEN_QUESTIONS[state.activeIndex];
+      state.openAnswers[q.number] = e.target.value;
+      saveState();
+      renderOverview();
+    });
+    document.getElementById("btnToggleSolution").onclick = () => {
+      const box = document.getElementById("solutionBox");
+      box.classList.toggle("show");
+      document.getElementById("btnToggleSolution").textContent =
+        box.classList.contains("show") ? "Musterlösung ausblenden" : "Musterlösung anzeigen";
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") document.getElementById("btnNext").click();
+      else if (e.key === "ArrowLeft") document.getElementById("btnPrev").click();
+      else if (e.key.toLowerCase() === "f") document.getElementById("btnFlag").click();
+      else if (state.activeType === "mc") {
+        const map = { "1": "A", "2": "B", "3": "C", "4": "D", "a": "A", "b": "B", "c": "C", "d": "D" };
+        const chosen = map[e.key.toLowerCase()];
+        if (chosen && !(state.submitted && state.mode === "exam")) {
+          const q = MC_QUESTIONS[state.activeIndex];
+          state.mcAnswers[q.number] = chosen;
+          saveState();
+          render();
+        }
+      }
+    });
+
+    loadState();
+    document.getElementById("compFilter").value = state.filter;
+    setMode(state.mode);
+  </script>
+</body>
+</html>
