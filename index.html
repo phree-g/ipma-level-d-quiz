@@ -519,7 +519,7 @@
 
     <div class="header-right">
       <button id="btnFlag" class="btn-sm" type="button">⚑ Markieren</button>
-      <button id="btnExportTxt" class="btn-sm" type="button" title="Alle offenen Textantworten als .txt-Datei herunterladen">Textantworten (.txt)</button>
+      <button id="btnExportTxt" class="btn-sm" type="button" title="Alle Antworten (MC + Offene) inkl. Musterlösungen als .txt-Datei herunterladen">Alle Antworten (.txt)</button>
       <button id="btnReset" class="btn-sm" type="button">Zurücksetzen</button>
     </div>
   </header>
@@ -587,7 +587,7 @@
         <div class="q-topbar">
           <div style="font-size:1.1rem;font-weight:600;">Auswertung &amp; Lösungsübersicht</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="btnExportTxtResults" class="btn-sm" type="button">Textantworten (.txt)</button>
+            <button id="btnExportTxtResults" class="btn-sm" type="button">Alle Antworten (.txt)</button>
             <button id="btnBackToQuestions" class="btn-sm" type="button">Zurück zu den Fragen</button>
           </div>
         </div>
@@ -1031,42 +1031,81 @@
       }
     });
 
-    function exportOpenAnswersTxt() {
+    function exportAllAnswersTxt() {
       const now = new Date();
       const dateStr = now.toISOString().slice(0, 10);
+
+      let mcScore = 0;
+      MC_QUESTIONS.forEach(q => {
+        if (state.mcAnswers[q.number] === q.correct) mcScore++;
+      });
+      let openScore = 0;
+      OPEN_QUESTIONS.forEach(q => {
+        if (typeof state.openScores[q.number] === "number") openScore += state.openScores[q.number];
+      });
+
       const lines = [
-        "IPMA Level D® – Musterprüfung (Offene Fragen)",
+        "IPMA Level D® – Musterprüfung (Alle Antworten & Musterlösungen)",
         `Exportiert am: ${now.toLocaleString("de-DE")}`,
-        "=".repeat(60),
+        `MC-Punkte: ${mcScore} / 60 | Offene Fragen (Selbstbewertung): ${openScore} / 90 | Gesamt: ${mcScore + openScore} / 150`,
+        "=".repeat(70),
+        "",
+        "TEIL 1: MULTIPLE-CHOICE-FRAGEN (60 Fragen)",
+        "=".repeat(70),
         ""
       ];
+
+      MC_QUESTIONS.forEach(q => {
+        const chosen = state.mcAnswers[q.number];
+        const status = !chosen ? "Unbeantwortet" : (chosen === q.correct ? "Richtig (1 Punkt)" : "Falsch (0 Punkte)");
+        lines.push(`MC Frage ${q.number} (ID ${q.id} | Kompetenz ${q.competence})`);
+        lines.push(q.question);
+        ["A", "B", "C", "D"].forEach(k => {
+          lines.push(`  ${k}: ${q.options[k]}`);
+        });
+        lines.push(`Deine Antwort: ${chosen ? chosen + " – " + q.options[chosen] : "(keine Antwort)"} [${status}]`);
+        lines.push(`Musterlösung:  ${q.correct} – ${q.options[q.correct]}`);
+        lines.push("-".repeat(70));
+        lines.push("");
+      });
+
+      lines.push("TEIL 2: OFFENE FRAGEN (30 Fragen)");
+      lines.push("=".repeat(70));
+      lines.push("");
+
       OPEN_QUESTIONS.forEach(q => {
         const ans = (state.openAnswers[q.number] || "").trim();
         const sc = state.openScores[q.number];
-        lines.push(`Frage ${q.number} (ID ${q.id} | Kompetenz ${q.competence})`);
+        lines.push(`Offene Frage ${q.number} (ID ${q.id} | Kompetenz ${q.competence} | max. ${q.maxPoints} Punkte)`);
         lines.push(q.question);
         lines.push("");
         lines.push("Deine Antwort:");
         lines.push(ans || "(keine Antwort)");
+        lines.push("");
+        lines.push("Musterlösung (Lösungsansätze):");
+        lines.push(q.solution);
+        lines.push("");
+        lines.push(`Bewertungshinweis: ${q.gradingHint}`);
         if (sc !== undefined) {
           lines.push(`Selbstbewertung: ${sc} / ${q.maxPoints} Punkte`);
         }
-        lines.push("-".repeat(60));
+        lines.push("-".repeat(70));
         lines.push("");
       });
+
       const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `IPMA_Level_D_Textantworten_${dateStr}.txt`;
+      a.download = `IPMA_Level_D_Antworten_${dateStr}.txt`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById("btnExportTxt").onclick = exportOpenAnswersTxt;
-    document.getElementById("btnExportTxtResults").onclick = exportOpenAnswersTxt;
+    document.getElementById("btnExportTxt").onclick = exportAllAnswersTxt;
+    document.getElementById("btnExportTxtResults").onclick = exportAllAnswersTxt;
 
     loadState();
     document.getElementById("compFilter").value = state.filter;
